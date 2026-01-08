@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.GG" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/goldengate_black</item>
+        <item name="colorOnPrimary">@color/goldengate_white</item>
+        <item name="colorSecondary">@color/goldengate_accent</item>
+        <item name="colorOnSecondary">@color/goldengate_white</item>
+        <item name="android:statusBarColor">@color/goldengate_black</item>
+        <item name="android:navigationBarColor">@color/goldengate_black</item>
+    </style>
+
+    <style name="Theme.GG" parent="Base.Theme.GG" />
+</resources>

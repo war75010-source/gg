@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GoldenGate</string>
+    <string name="register_title">Регистрация</string>
+    <string name="register_subtitle">Введите своё имя</string>
+    <string name="hint_name">Имя</string>
+    <string name="button_continue">Далее</string>
+    <string name="privacy_text">Нажимая Далее, вы принимаете Условия обслуживания и Политику конфиденциальности GoldenGate.</string>
+    <string name="already_account">Уже есть аккаунт? Войти</string>
+    <string name="app_logo_desc">логотип приложения</string>
+    <string name="app_title">GoldenGate</string>
+</resources>

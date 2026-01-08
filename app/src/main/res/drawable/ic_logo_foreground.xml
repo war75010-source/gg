@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Simple stylized G logo: circle with G cutout -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M12,2A10,10 0 1,0 22,12A10,10 0 0,0 12,2zM13.5,7.5h-2v3h2c1.104,0 2,0.896 2,2s-0.896,2-2,2h-1v2h-2v-6h3.5c0.276,0 0.5-0.224 0.5-0.5s-0.224-0.5-0.5-0.5z"/>
+</vector>
+
