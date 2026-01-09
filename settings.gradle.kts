@@ -16,9 +16,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // WebRTC prebuilt artifacts are hosted on the WebRTC Maven repository
+        maven("https://maven.webrtc.org")
     }
 }
 
 rootProject.name = "GG"
 include(":app")
- 

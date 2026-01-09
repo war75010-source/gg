@@ -47,5 +47,8 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
-    // WebRTC dependency removed temporarily; add correct artifact and repository when ready
+    // Use local AAR placed at app/libs/google-webrtc-1.0.32006.aar
+    implementation(files("libs/google-webrtc-1.0.32006.aar"))
+    // If you want to use the remote artifact instead, replace the above with:
+    // implementation("org.webrtc:google-webrtc:1.0.32006")
 }
