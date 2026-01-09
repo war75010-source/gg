@@ -49,6 +49,4 @@ dependencies {
 
     // Use local AAR placed at app/libs/google-webrtc-1.0.32006.aar
     implementation(files("libs/google-webrtc-1.0.32006.aar"))
-    // If you want to use the remote artifact instead, replace the above with:
-    // implementation("org.webrtc:google-webrtc:1.0.32006")
 }
