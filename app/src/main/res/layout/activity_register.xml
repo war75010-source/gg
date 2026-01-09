@@ -7,7 +7,7 @@
     android:background="@color/goldengate_white"
     tools:context=".MainActivity">
 
-    <!-- Header: GoldenGate dark banner -->
+    <!-- Header: dark banner -->
     <View
         android:id="@+id/header_bg"
         android:layout_width="0dp"
@@ -17,29 +17,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- App icon circle (uses launcher icon by default) -->
-    <FrameLayout
-        android:id="@+id/imgLogoContainer"
-        android:layout_width="88dp"
-        android:layout_height="88dp"
-        android:layout_marginTop="28dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:background="@drawable/circle_white_padding"
-        android:padding="10dp">
-
-        <ImageView
-            android:id="@+id/imgLogo"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_logo_white"
-            android:contentDescription="@string/app_logo_desc" />
-
-    </FrameLayout>
-
-    <!-- Title -->
+    <!-- Title (no logo) -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
@@ -48,10 +26,10 @@
         android:textColor="@color/goldengate_white"
         android:textSize="22sp"
         android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@id/imgLogoContainer"
+        app:layout_constraintTop_toBottomOf="@id/header_bg"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp" />
+        android:layout_marginTop="16dp" />
 
     <!-- Card-like form container -->
     <androidx.cardview.widget.CardView
@@ -102,7 +80,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/hint_name"
-                    android:inputType="textPersonName" />
+                    android:inputType="number" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -129,18 +107,5 @@
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>
-
-    <!-- Small hint at bottom -->
-    <TextView
-        android:id="@+id/tvFooter"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/already_account"
-        android:textColor="@color/goldengate_black"
-        android:textSize="14sp"
-        android:layout_marginBottom="24dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
