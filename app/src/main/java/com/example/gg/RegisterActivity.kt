@@ -15,8 +15,16 @@ class RegisterActivity : AppCompatActivity() {
         val etName = findViewById<TextInputEditText>(R.id.etName)
         val btnContinue = findViewById<com.google.android.material.button.MaterialButton>(R.id.btnContinue)
 
+        // Temporary prefill for quick testing on a real device
+        if (etName.text.isNullOrEmpty()) {
+            etName.setText("TestUser")
+        }
+
         btnContinue.setOnClickListener {
-            val name = etName.text?.toString()?.trim().orEmpty()
+            var name = etName.text?.toString()?.trim().orEmpty()
+
+            // If empty (shouldn't be due to prefill), provide a fallback
+            if (name.isEmpty()) name = "TestUser"
 
             // No validation required per spec; save name and open main screen
             val prefs = getSharedPreferences("gg_prefs", Context.MODE_PRIVATE)
@@ -24,6 +32,7 @@ class RegisterActivity : AppCompatActivity() {
 
             // Start main activity
             val intent = Intent(this, MainActivity::class.java)
+            intent.putExtra("username", name)
             startActivity(intent)
             finish()
         }

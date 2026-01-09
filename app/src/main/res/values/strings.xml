@@ -9,4 +9,13 @@
     <string name="already_account">Уже есть аккаунт? Войти</string>
     <string name="app_logo_desc">логотип приложения</string>
     <string name="app_title">GoldenGate</string>
+
+    <!-- New strings for main layout -->
+    <string name="contact_avatar_desc">Аватар контакта</string>
+    <string name="contact_name_placeholder">Контакт</string>
+    <string name="navigation_drawer_open">Открыть меню</string>
+    <string name="navigation_drawer_close">Закрыть меню</string>
+    <string name="nav_header_placeholder">Ваше имя</string>
+    <string name="nav_header_sub">Зарегистрирован в GoldenGate</string>
+    <string name="logo_desc">Логотип</string>
 </resources>

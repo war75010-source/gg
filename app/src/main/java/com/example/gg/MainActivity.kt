@@ -8,12 +8,17 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
 import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SearchView
+import androidx.appcompat.widget.Toolbar
 import androidx.core.app.ActivityCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class MainActivity : AppCompatActivity() {
 
@@ -23,14 +28,20 @@ class MainActivity : AppCompatActivity() {
         private const val REQ_REGISTER = 1001
     }
 
-    // WebRTC-related fields removed temporarily
+    private lateinit var adapter: SimpleContactsAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Edge-to-edge UI
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+
+        // toolbar
+        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+        setSupportActionBar(toolbar)
+
+        // header
+        val headerName = findViewById<TextView>(R.id.nav_header_name)
 
         // Применяем padding для системных панелей
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { v, insets ->
@@ -39,28 +50,48 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        // Если нет сохранённого имени — откроем RegisterActivity
         val prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val savedName = prefs.getString(KEY_USERNAME, null)
         if (savedName.isNullOrEmpty()) {
             startActivityForResult(Intent(this, RegisterActivity::class.java), REQ_REGISTER)
             return
         }
+        headerName.text = savedName
 
-        // Запрос разрешений на микрофон (если ещё не выданы)
+        // RecyclerView
+        val rv = findViewById<RecyclerView>(R.id.rvContacts)
+        rv.layoutManager = LinearLayoutManager(this)
+
+        // mock contacts — replace with real source later
+        val allContacts = mutableListOf("Alice", "Bob", "Charlie", "David", "Eve")
+        adapter = SimpleContactsAdapter(allContacts)
+        rv.adapter = adapter
+
+        // SearchView
+        val search = findViewById<SearchView>(R.id.searchView)
+        search.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                return false
+            }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                adapter.filter(newText ?: "")
+                return true
+            }
+        })
+
+        // Permissions
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), 1)
         }
 
-        // WebRTC initialization disabled until dependency is configured
-        Log.d("APP", "WebRTC disabled — set up dependency to enable audio calls")
-
-        // Кнопки звонка — пока показывают заглушку
-        findViewById<Button>(R.id.btnCall).setOnClickListener {
-            Toast.makeText(this, "Audio calls are disabled until WebRTC is configured", Toast.LENGTH_SHORT).show()
-        }
-        findViewById<Button>(R.id.btnHang).setOnClickListener {
-            Toast.makeText(this, "No active call", Toast.LENGTH_SHORT).show()
+        // placeholder buttons (если есть) — безопасно игнорировать
+        // Avoid direct reference to R.id.btnCall in case that id doesn't exist in layouts
+        val btnCallId = resources.getIdentifier("btnCall", "id", packageName)
+        if (btnCallId != 0) {
+            findViewById<Button?>(btnCallId)?.setOnClickListener {
+                Toast.makeText(this, "Audio calls are disabled until WebRTC is configured", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -69,12 +100,41 @@ class MainActivity : AppCompatActivity() {
         if (requestCode == REQ_REGISTER && resultCode == Activity.RESULT_OK) {
             val name = data?.getStringExtra("username")
             if (!name.isNullOrEmpty()) {
-                // Сохраняем имя
                 getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_USERNAME, name).apply()
-                Log.d("APP", "Username set: $name")
+                findViewById<TextView>(R.id.nav_header_name).text = name
             }
         }
     }
 
-    // Placeholder functions for WebRTC (removed) — kept for future implementation
+    // Простая адаптация для отображения списка и фильтрации
+    class SimpleContactsAdapter(private val source: List<String>) : RecyclerView.Adapter<SimpleContactsAdapter.VH>() {
+        private val items = source.toMutableList()
+
+        override fun onCreateViewHolder(parent: android.view.ViewGroup, viewType: Int): VH {
+            val tv = android.widget.TextView(parent.context)
+            tv.setPadding(20, 24, 20, 24)
+            tv.textSize = 16f
+            tv.setTextColor(parent.context.resources.getColor(android.R.color.black))
+            return VH(tv)
+        }
+
+        override fun onBindViewHolder(holder: VH, position: Int) {
+            holder.tv.text = items[position]
+        }
+
+        override fun getItemCount(): Int = items.size
+
+        fun filter(query: String) {
+            val q = query.trim().lowercase()
+            items.clear()
+            if (q.isEmpty()) {
+                items.addAll(source)
+            } else {
+                for (s in source) if (s.lowercase().contains(q)) items.add(s)
+            }
+            notifyDataSetChanged()
+        }
+
+        class VH(val tv: android.widget.TextView) : RecyclerView.ViewHolder(tv)
+    }
 }
