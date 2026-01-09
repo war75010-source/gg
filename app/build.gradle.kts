@@ -49,4 +49,8 @@ dependencies {
 
     // Use local AAR placed at app/libs/google-webrtc-1.0.32006.aar
     implementation(files("libs/google-webrtc-1.0.32006.aar"))
+
+    // Signaling client dependencies
+    implementation("com.squareup.okhttp3:okhttp:4.10.0")
+    implementation("com.google.code.gson:gson:2.10.1")
 }

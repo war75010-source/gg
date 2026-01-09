@@ -5,41 +5,91 @@
     android:background="@color/goldengate_black"
     android:padding="24dp">
 
-    <TextView
-        android:id="@+id/tvCallName"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Имя контакта"
-        android:textColor="@color/goldengate_white"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="48dp" />
-
-    <TextView
-        android:id="@+id/tvCallStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Calling..."
-        android:textColor="#CCCCCC"
-        android:textSize="14sp"
-        android:layout_below="@id/tvCallName"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="8dp" />
-
-    <TextView
-        android:id="@+id/tvCallTimer"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="00:00"
-        android:textColor="@color/goldengate_white"
-        android:textSize="18sp"
-        android:layout_below="@id/tvCallStatus"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="12dp" />
-
-    <!-- Controls -->
+    <!-- Top area: name, status, timer -->
     <LinearLayout
+        android:id="@+id/topArea"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="48dp"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:id="@+id/tvCallName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Имя контакта"
+            android:textColor="@color/goldengate_white"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvCallStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Calling..."
+            android:textColor="#CCCCCC"
+            android:textSize="14sp"
+            android:layout_marginTop="6dp" />
+
+        <TextView
+            android:id="@+id/tvCallTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textColor="@color/goldengate_white"
+            android:textSize="18sp"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+
+    <!-- Center: large contact icon -->
+    <ImageView
+        android:id="@+id/ivContactLarge"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_centerInParent="true"
+        android:src="@android:drawable/ic_menu_myplaces"
+        android:tint="@color/goldengate_white"
+        android:contentDescription="Contact"
+        android:scaleType="centerInside"
+        android:background="@android:color/transparent" />
+
+    <!-- Incoming call actions (visible only for incoming call) -->
+    <LinearLayout
+        android:id="@+id/incomingActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_above="@id/topArea"
+        android:visibility="gone"
+        android:layout_marginBottom="16dp">
+
+        <ImageButton
+            android:id="@+id/btnReject"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:backgroundTint="@android:color/holo_red_light"
+            android:src="@android:drawable/ic_delete"
+            android:contentDescription="Reject"
+            android:tint="@android:color/white"
+            android:layout_margin="12dp" />
+
+        <ImageButton
+            android:id="@+id/btnAccept"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:backgroundTint="@android:color/holo_green_dark"
+            android:src="@android:drawable/ic_media_play"
+            android:contentDescription="Accept"
+            android:tint="@android:color/white"
+            android:layout_margin="12dp" />
+    </LinearLayout>
+
+    <!-- Bottom controls for active call -->
+    <LinearLayout
+        android:id="@+id/activeControls"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -80,4 +130,3 @@
     </LinearLayout>
 
 </RelativeLayout>
-
