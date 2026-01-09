@@ -64,7 +64,12 @@ class MainActivity : AppCompatActivity() {
 
         // mock contacts — replace with real source later
         val allContacts = mutableListOf("Alice", "Bob", "Charlie", "David", "Eve")
-        adapter = SimpleContactsAdapter(allContacts)
+        adapter = SimpleContactsAdapter(allContacts) { contactName ->
+            // Start call activity when contact is clicked
+            val intent = Intent(this, CallActivity::class.java)
+            intent.putExtra("contact_name", contactName)
+            startActivity(intent)
+        }
         rv.adapter = adapter
 
         // SearchView
@@ -107,7 +112,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Простая адаптация для отображения списка и фильтрации
-    class SimpleContactsAdapter(private val source: List<String>) : RecyclerView.Adapter<SimpleContactsAdapter.VH>() {
+    class SimpleContactsAdapter(private val source: List<String>, private val click: (String) -> Unit) : RecyclerView.Adapter<SimpleContactsAdapter.VH>() {
         private val items = source.toMutableList()
 
         override fun onCreateViewHolder(parent: android.view.ViewGroup, viewType: Int): VH {
@@ -120,6 +125,7 @@ class MainActivity : AppCompatActivity() {
 
         override fun onBindViewHolder(holder: VH, position: Int) {
             holder.tv.text = items[position]
+            holder.tv.setOnClickListener { click(items[position]) }
         }
 
         override fun getItemCount(): Int = items.size

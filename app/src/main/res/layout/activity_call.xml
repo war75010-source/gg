@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/goldengate_black"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvCallName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Имя контакта"
+        android:textColor="@color/goldengate_white"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="48dp" />
+
+    <TextView
+        android:id="@+id/tvCallStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Calling..."
+        android:textColor="#CCCCCC"
+        android:textSize="14sp"
+        android:layout_below="@id/tvCallName"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/tvCallTimer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="00:00"
+        android:textColor="@color/goldengate_white"
+        android:textSize="18sp"
+        android:layout_below="@id/tvCallStatus"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="12dp" />
+
+    <!-- Controls -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="24dp">
+
+        <ImageButton
+            android:id="@+id/btnMute"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:backgroundTint="@android:color/transparent"
+            android:src="@android:drawable/ic_lock_silent_mode"
+            android:contentDescription="Mute"
+            android:tint="@color/goldengate_white"
+            android:layout_margin="12dp" />
+
+        <ImageButton
+            android:id="@+id/btnSpeaker"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:backgroundTint="@android:color/transparent"
+            android:src="@android:drawable/ic_menu_call"
+            android:contentDescription="Speaker"
+            android:tint="@color/goldengate_white"
+            android:layout_margin="12dp" />
+
+        <ImageButton
+            android:id="@+id/btnEndCall"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:backgroundTint="@android:color/holo_red_light"
+            android:src="@android:drawable/ic_delete"
+            android:contentDescription="End call"
+            android:tint="@android:color/white"
+            android:layout_margin="12dp" />
+
+    </LinearLayout>
+
+</RelativeLayout>
+
