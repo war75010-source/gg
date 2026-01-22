@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="goldengate_black">#111111</color>
+    <color name="goldengate_black">#4A4A4A</color>
     <color name="goldengate_white">#FFFFFF</color>
     <color name="goldengate_accent">#D4AF37</color> <!-- gold accent -->
     <color name="nav_item_tint">#DDDDDD</color>

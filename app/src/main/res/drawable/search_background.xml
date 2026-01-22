@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Focused state - black background -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/goldengate_black" />
+            <corners android:radius="8dp" />
+            <stroke android:width="2dp" android:color="@color/goldengate_white" />
+        </shape>
+    </item>
+    <!-- Default state - transparent/light background -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#333333" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</selector>
+

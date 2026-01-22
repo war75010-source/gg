@@ -2,8 +2,8 @@
 <resources>
     <string name="app_name">Echo Link</string>
     <string name="register_title">Регистрация</string>
-    <string name="register_subtitle">Введите код пользователя (только цифры)</string>
-    <string name="hint_name">Код (только цифры, минимум 6)</string>
+    <string name="register_subtitle">Введите номер пользователя (только цифры)</string>
+    <string name="hint_name">Номер (только цифры, минимум 6)</string>
     <string name="button_continue">Далее</string>
     <string name="privacy_text">Нажимая Далее, вы принимаете Условия обслуживания и Политику конфиденциальности Echo Link.</string>
     <string name="app_logo_desc">логотип приложения</string>
@@ -14,7 +14,58 @@
     <string name="contact_name_placeholder">Контакт</string>
     <string name="navigation_drawer_open">Открыть меню</string>
     <string name="navigation_drawer_close">Закрыть меню</string>
-    <string name="nav_header_placeholder">Ваш код</string>
+    <string name="nav_header_placeholder">Ваш номер</string>
     <string name="nav_header_sub">Зарегистрирован в Echo Link</string>
     <string name="logo_desc">Логотип</string>
+    <string name="empty_contacts_message">Пока контактов нет</string>
+    <string name="no_results_found">Не найдено</string>
+    <string name="settings_desc">Настройки</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_server_url">URL сервера обновлений</string>
+    <string name="settings_server_url_hint">http://your-server:3001/api/check-update</string>
+    <string name="settings_save">Сохранить</string>
+    <string name="settings_saved">Настройки сохранены</string>
+    
+    <!-- Tab titles -->
+    <string name="tab_equalizer">Эквалайзер</string>
+    <string name="tab_vpn">VPN</string>
+    <string name="tab_update">Обновления</string>
+    
+    <!-- Equalizer tab -->
+    <string name="equalizer_title">Эквалайзер</string>
+    <string name="equalizer_description">Настройте параметры звука для оптимального качества связи</string>
+    <string name="equalizer_coming_soon">Функция в разработке</string>
+    <string name="equalizer_reset">Сбросить</string>
+    <string name="equalizer_enable">Эквалайзер</string>
+    
+    <!-- VPN tab -->
+    <string name="vpn_title">VPN</string>
+    <string name="vpn_description">Настройте VPN соединение для безопасной связи</string>
+    <string name="vpn_server">VPN сервер</string>
+    <string name="vpn_server_hint">vpn.example.com</string>
+    <string name="vpn_port">Порт</string>
+    <string name="vpn_port_hint">1194</string>
+    
+    <!-- Update tab -->
+    <string name="update_title">Обновления</string>
+    <string name="update_description">Настройте параметры автоматического обновления приложения</string>
+    <string name="current_version">Текущая версия</string>
+    <string name="check_for_updates">Проверить обновления</string>
+    <string name="slide_to_answer">Сдвиньте для ответа</string>
+    <string name="incoming_call">Входящий звонок</string>
+    <string name="answer">Ответить</string>
+    <string name="reject">Отклонить</string>
+    <string name="mic_toggle">Микрофон</string>
+    <string name="mic_muted">Микрофон выключен</string>
+    <string name="mic_unmuted">Микрофон включен</string>
+    <string name="bluetooth_toggle">Bluetooth</string>
+    <string name="speaker_toggle">Динамик</string>
+    <string name="add_contact">Добавить контакт</string>
+    <string name="delete_contact">Удалить контакт</string>
+    <string name="enter_contact_number">Введите номер контакта</string>
+    <string name="contact_number_hint">Только цифры</string>
+    <string name="add">Добавить</string>
+    <string name="cancel">Отмена</string>
+    <string name="delete">Удалить</string>
+    <string name="confirm_delete">Удалить контакт?</string>
 </resources>

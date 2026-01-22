@@ -22,7 +22,7 @@ class RegisterActivity : AppCompatActivity() {
             // Enforce numeric-only code with minimum length of 6
             val isNumeric = name.matches(Regex("^[0-9]{6,}"))
             if (!isNumeric) {
-                Toast.makeText(this, "Код должен содержать только цифры и быть не короче 6 символов", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Номер должен содержать только цифры и быть не короче 6 символов", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 

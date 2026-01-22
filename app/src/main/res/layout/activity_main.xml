@@ -16,27 +16,59 @@
         android:background="@color/goldengate_black"
         android:padding="16dp">
 
-        <FrameLayout
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:background="@drawable/circle_white_padding"
-            android:padding="8dp">
+        <!-- Top row with icons -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp">
 
-            <ImageView
-                android:id="@+id/nav_header_logo"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:src="@drawable/ic_person"
-                android:contentDescription="@string/logo_desc"
-                app:tint="@color/goldengate_black"
-                android:scaleType="centerInside" />
-        </FrameLayout>
+            <!-- Left: Contact icon -->
+            <FrameLayout
+                android:id="@+id/contactIconContainer"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_alignParentStart="true"
+                android:background="@drawable/circle_white_padding"
+                android:padding="8dp">
+
+                <ImageView
+                    android:id="@+id/nav_header_logo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/ic_person"
+                    android:contentDescription="@string/logo_desc"
+                    app:tint="@color/goldengate_black"
+                    android:scaleType="centerInside" />
+            </FrameLayout>
+
+            <!-- Right: Settings icon -->
+            <FrameLayout
+                android:id="@+id/settingsIconContainer"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_alignParentEnd="true"
+                android:background="@drawable/circle_white_padding"
+                android:padding="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+
+                <ImageView
+                    android:id="@+id/btnSettings"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/ic_settings"
+                    android:contentDescription="@string/settings_desc"
+                    app:tint="@color/goldengate_black"
+                    android:scaleType="centerInside" />
+            </FrameLayout>
+
+        </RelativeLayout>
 
         <TextView
             android:id="@+id/nav_header_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
             android:text="@string/nav_header_placeholder"
             android:textColor="@color/goldengate_white"
             android:textSize="16sp"
@@ -56,29 +88,96 @@
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:background="@color/goldengate_black"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:titleTextColor="@color/goldengate_white"
-        app:title="@string/app_title">
+        app:title="@string/app_title"
+        android:minHeight="56dp">
 
-        <androidx.appcompat.widget.SearchView
-            android:id="@+id/searchView"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:iconifiedByDefault="false"
-            android:queryHint="Поиск контактов" />
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <AutoCompleteTextView
+                    android:id="@+id/searchView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toStartOf="@+id/btnAddContact"
+                    android:layout_toEndOf="@+id/btnDeleteContact"
+                    android:minHeight="48dp"
+                    android:hint="Поиск контактов"
+                    android:background="@drawable/search_background"
+                    android:textColor="@color/goldengate_white"
+                    android:textColorHint="#CCCCCC"
+                    android:padding="12dp"
+                    android:textSize="16sp"
+                    android:dropDownHeight="300dp"
+                    android:dropDownVerticalOffset="4dp"
+                    android:inputType="number"
+                    android:digits="0123456789" />
+
+                <ImageButton
+                    android:id="@+id/btnAddContact"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/ic_add"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/add_contact"
+                    android:tint="@color/goldengate_white"
+                    android:padding="8dp" />
+
+                <ImageButton
+                    android:id="@+id/btnDeleteContact"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/ic_delete"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/delete_contact"
+                    android:tint="@color/goldengate_white"
+                    android:padding="8dp" />
+
+            </RelativeLayout>
+
+        </LinearLayout>
 
     </androidx.appcompat.widget.Toolbar>
 
     <!-- Contacts list -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvContacts"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:paddingTop="8dp"
-        android:clipToPadding="false"
-        tools:listitem="@layout/list_item_contact" />
+        android:layout_weight="1">
+        
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvContacts"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingTop="8dp"
+            android:clipToPadding="false"
+            tools:listitem="@layout/list_item_contact" />
+        
+        <TextView
+            android:id="@+id/tvEmptyContacts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/empty_contacts_message"
+            android:textSize="16sp"
+            android:textColor="#666666"
+            android:gravity="center"
+            android:visibility="gone" />
+            
+    </FrameLayout>
 
 </LinearLayout>
